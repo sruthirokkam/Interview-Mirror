@@ -1,0 +1,92 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: "Manrope", "Segoe UI", sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #f5f3ff;
+  background: #140b28;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply min-h-screen text-slate-50 antialiased;
+    background:
+      radial-gradient(circle at 10% -10%, rgba(244, 114, 182, 0.18), transparent 40%),
+      radial-gradient(circle at 100% 0%, rgba(253, 224, 71, 0.08), transparent 40%),
+      radial-gradient(circle at 0% 100%, rgba(167, 139, 250, 0.22), transparent 45%),
+      linear-gradient(180deg, #140b28 0%, #1b1138 40%, #150a2b 100%);
+    background-attachment: fixed;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Sora", "Manrope", sans-serif;
+    letter-spacing: -0.01em;
+  }
+
+  button,
+  input,
+  textarea {
+    @apply outline-none;
+  }
+
+  ::selection {
+    @apply bg-fuchsia-400/40 text-white;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply relative overflow-hidden rounded-3xl border border-white/10 bg-white/5 shadow-panel backdrop-blur-xl;
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.065), rgba(255, 255, 255, 0.015));
+  }
+
+  .section-title {
+    @apply text-lg font-semibold tracking-tight text-white;
+  }
+
+  .section-copy {
+    @apply text-sm leading-7 text-violet-100/80;
+  }
+}
+
+@layer utilities {
+  .text-gradient-soft {
+    @apply bg-gradient-to-r from-violet-200 via-fuchsia-200 to-amber-100 bg-clip-text text-transparent;
+  }
+
+  .chip-lavender {
+    @apply rounded-full border border-violet-300/25 bg-violet-400/15 px-3 py-1 text-xs font-medium text-violet-100;
+  }
+
+  .chip-rose {
+    @apply rounded-full border border-rose-300/25 bg-rose-400/15 px-3 py-1 text-xs font-medium text-rose-100;
+  }
+
+  .chip-sage {
+    @apply rounded-full border border-emerald-300/25 bg-emerald-400/15 px-3 py-1 text-xs font-medium text-emerald-100;
+  }
+
+  .chip-cream {
+    @apply rounded-full border border-amber-200/25 bg-amber-300/10 px-3 py-1 text-xs font-medium text-amber-100;
+  }
+}
