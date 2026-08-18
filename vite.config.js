@@ -1,10 +1,20 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import path from "node:path";
 
 export default defineConfig({
   plugins: [react()],
+  root: process.cwd(),
+  cacheDir: path.resolve(process.cwd(), "node_modules", ".vite"),
   server: {
     port: 5173,
     host: "0.0.0.0",
+    strictPort: false,
+    fs: {
+      allow: [process.cwd()],
+    },
+  },
+  optimizeDeps: {
+    force: false,
   },
 });
